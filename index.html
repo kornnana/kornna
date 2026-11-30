@@ -295,3 +295,343 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鑽石龍 | Diamond Dragon</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'floatSlow 14s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 16s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(30px, -25px) scale(1.08)' },
+                        },
+                        floatReverse: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-30px, 25px) scale(1.05)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.65' },
+                            '50%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 整個螢幕的漸層基底背景 */
+        .screen-aurora-bg {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 228, 238, 0.85) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(224, 242, 254, 0.85) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(243, 232, 255, 0.85) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(254, 243, 199, 0.75) 0px, transparent 50%);
+        }
+
+        /* 科技感細網格背景紋理 */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+
+        /* 繽紛漸層文字 */
+        .vibrant-gradient-text {
+            background: linear-gradient(135deg, #FF3366 0%, #FF6B00 30%, #9800FF 70%, #00D2FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 背景流動光暈 */
+        .glow-blob-1 {
+            background: radial-gradient(circle, rgba(255, 51, 102, 0.32) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        .glow-blob-2 {
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        .glow-blob-3 {
+            background: radial-gradient(circle, rgba(152, 0, 255, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+        .glow-blob-4 {
+            background: radial-gradient(circle, rgba(255, 170, 0, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+
+        /* 亮麗炫彩邊框 */
+        .rainbow-border {
+            background: linear-gradient(135deg, #FF2E93, #FF8A00, #00E5FF, #7000FF);
+            padding: 4px;
+        }
+    </style>
+</head>
+<body class="screen-aurora-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden relative selection:bg-pink-500 selection:text-white">
+
+    <!-- 全螢幕背景裝飾層 (網格 + 動態光球 + 漂浮小圖示) -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    
+    <!-- 動態彩色光暈球 -->
+    <div class="fixed top-[-12vw] left-[-10vw] w-[55vw] h-[55vw] glow-blob-1 blur-3xl pointer-events-none animate-float-slow z-0"></div>
+    <div class="fixed bottom-[-12vw] right-[-10vw] w-[60vw] h-[60vw] glow-blob-2 blur-3xl pointer-events-none animate-float-reverse z-0"></div>
+    <div class="fixed top-[20%] right-[-5vw] w-[40vw] h-[40vw] glow-blob-3 blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
+    <div class="fixed bottom-[15%] left-[-5vw] w-[40vw] h-[40vw] glow-blob-4 blur-3xl pointer-events-none animate-pulse-glow z-0" style="animation-delay: 2s;"></div>
+
+    <!-- 背景漂浮裝飾小圖示 (營造活潑校園與運動氛圍) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-20 text-slate-500">
+        <i class="fa-solid fa-basketball text-5xl text-orange-400 absolute top-[12%] left-[10%] animate-float"></i>
+        <i class="fa-solid fa-graduation-cap text-5xl text-indigo-400 absolute top-[18%] right-[12%] animate-float-slow"></i>
+        <i class="fa-solid fa-earth-asia text-6xl text-teal-400 absolute bottom-[18%] left-[12%] animate-float-reverse"></i>
+        <i class="fa-solid fa-wand-magic-sparkles text-4xl text-pink-400 absolute bottom-[14%] right-[14%] animate-float" style="animation-delay: 1.5s;"></i>
+    </div>
+
+    <!-- 主體內容區塊 (垂直置中) -->
+    <main class="flex-grow flex items-center justify-center px-4 py-12 relative z-10">
+        <div class="max-w-xl w-full">
+
+            <!-- 主卡片 (半透明毛玻璃效果，讓背景色彩微微透出來) -->
+            <div class="bg-white/75 backdrop-blur-2xl rounded-3xl p-8 md:p-10 border border-white/90 shadow-2xl shadow-indigo-500/15 text-center relative overflow-hidden transition-all">
+                
+                <!-- 頂部繽紛彩條 -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 via-sky-400 to-purple-600"></div>
+
+                <!-- 1. 個人照片預留區塊 (Avatar / Photo Placeholder) -->
+                <div class="relative w-36 h-36 md:w-44 md:h-44 mx-auto mb-6 group animate-float">
+                    <!-- 外圍旋轉/脈衝光暈 -->
+                    <div class="absolute -inset-1 rounded-full rainbow-border blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                    
+                    <!-- 照片圓框邊框 -->
+                    <div class="relative w-full h-full rounded-full rainbow-border shadow-xl overflow-hidden p-1 bg-white">
+                        <!-- ★ 在此處可替換您的個人照片 (將 src 改為您的圖片網址) ★ -->
+                        <img 
+                            src="images/myphoto.jpg" 
+                            alt="鑽石龍個人照片" 
+                            class="w-full h-full object-cover rounded-full bg-slate-100 transition duration-300 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/FFF0F5/FF2E93?text=鑽石龍';"
+                        />
+                    </div>
+
+                    <!-- 小亮點徽章 -->
+                    <span class="absolute bottom-1 right-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white p-2.5 rounded-full shadow-lg border-2 border-white text-xs flex items-center justify-center">
+                        <i class="fa-solid fa-basketball"></i>
+                    </span>
+                </div>
+
+                <!-- 2. 姓名與主標題 -->
+                <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-1">
+                    <span class="vibrant-gradient-text">鑽石龍</span>
+                </h1>
+                <p class="text-sm font-bold text-slate-400 tracking-widest uppercase mb-4">Diamond Dragon</p>
+                
+                <!-- 學校與科系標籤 -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white font-bold text-xs tracking-wider mb-6 shadow-md shadow-slate-900/20">
+                    <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+                    <span>黎明技術學院 (Lee-Ming Uni) • 數位多媒體系</span>
+                </div>
+
+                <!-- 3. 個人詳細資訊卡片網格 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-left">
+                    <!-- 國籍：泰國 -->
+                    <div class="bg-white/80 border border-rose-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-rose-500 to-orange-400 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                            🇹🇭
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Nationality 國籍</p>
+                            <p class="text-sm font-extrabold text-slate-800">泰國學生 (I'm Thai)</p>
+                        </div>
+                    </div>
+
+                    <!-- 年級：大一新生 -->
+                    <div class="bg-white/80 border border-sky-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Grade 年級</p>
+                            <p class="text-sm font-extrabold text-slate-800">大學一年級 (1st Year)</p>
+                        </div>
+                    </div>
+
+                    <!-- 學制：還有四年 -->
+                    <div class="bg-white/80 border border-amber-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Journey 學習旅程</p>
+                            <p class="text-sm font-extrabold text-slate-800">還需就讀 4 年 (4 More Years)</p>
+                        </div>
+                    </div>
+
+                    <!-- 交友圈：國際朋友 -->
+                    <div class="bg-white/80 border border-emerald-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Campus Life 校園生活</p>
+                            <p class="text-sm font-extrabold text-slate-800">擁有許多國際朋友 (International Friends)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 自我介紹與興趣標籤 -->
+                <div class="bg-white/70 border border-slate-200/70 rounded-2xl p-4 mb-8 shadow-inner">
+                    <p class="text-slate-700 font-bold text-base md:text-lg mb-1">
+                        「 喜歡打籃球 🏀 」
+                    </p>
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        Sawasdee! 我是來自泰國的黎明技術學院大一新生，很開心在這裡認識了許多來自世界各地的國際朋友，接下來的四年也會繼續努力學習與享受大學生活！
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+                        <span class="px-3 py-1 rounded-lg bg-pink-100 text-pink-700 border border-pink-200/60">
+                            <i class="fa-solid fa-book-open mr-1"></i>讀書
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-700 border border-sky-200/60">
+                            <i class="fa-solid fa-person-running mr-1"></i>運動
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200/60">
+                            <i class="fa-solid fa-basketball mr-1"></i>籃球專長
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-200/60">
+                            <i class="fa-solid fa-comments mr-1"></i>文化交流
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 5. 亮亮互動聯絡按鈕群 (一鍵複製) -->
+                <div class="space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">聯絡方式 (點擊複製)</p>
+
+                    <!-- Email 按鈕 -->
+                    <button onclick="copyToClipboard('kornnaja1204@gmail.com', 'Email')" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-between group">
+                        <span class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <span>Email</span>
+                        </span>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-lg group-hover:bg-white group-hover:text-pink-600 transition-colors">
+                            kornnaja1204@gmail.com
+                        </span>
+                    </button>
+
+                    <!-- Line 按鈕 -->
+                    <button onclick="copyToClipboard('Mangkornpet Bunphim', 'Line')" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-between group">
+                        <span class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white">
+                                <i class="fa-brands fa-line text-lg"></i>
+                            </div>
+                            <span>Line</span>
+                        </span>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-lg group-hover:bg-white group-hover:text-emerald-700 transition-colors">
+                            Mangkornpet Bunphim
+                        </span>
+                    </button>
+
+                    <!-- Instagram 按鈕 -->
+                    <button onclick="copyToClipboard('mpsrrt12', 'Instagram')" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-semibold shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-between group">
+                        <span class="flex items-center gap-3 text-sm">
+                            <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </div>
+                            <span>Instagram</span>
+                        </span>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded-lg group-hover:bg-white group-hover:text-purple-700 transition-colors">
+                            @mpsrrt12
+                        </span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="py-4 text-center relative z-10">
+        <p class="text-xs font-semibold text-slate-500">
+            &copy; <span id="year"></span> 鑽石龍 (Diamond Dragon) • 黎明技術學院 數位多媒體系
+        </p>
+    </footer>
+
+    <!-- Toast 提示 popup -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+        <div class="bg-slate-900/90 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-2xl border border-white/20 flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <span id="toast-message" class="text-sm font-semibold tracking-wide">已複製成功！</span>
+        </div>
+    </div>
+
+    <script>
+        // 設定年份
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 剪貼簿複製
+        function copyToClipboard(text, label) {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                var successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('已複製 ' + label + '：' + text);
+                } else {
+                    showToast('複製失敗，請手動複製');
+                }
+            } catch (err) {
+                showToast('複製失敗，請手動複製');
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Toast 彈窗控制
+        function showToast(message) {
+            var toast = document.getElementById('toast');
+            var toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(function() {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

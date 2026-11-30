@@ -21,8 +21,9 @@
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
-                        'float-slow': 'floatSlow 14s ease-in-out infinite',
-                        'float-reverse': 'floatReverse 16s ease-in-out infinite',
+                        'float-slow': 'floatSlow 11s ease-in-out infinite',
+                        'float-reverse': 'floatReverse 13s ease-in-out infinite',
+                        'wiggle-slow': 'wiggleSlow 8s ease-in-out infinite',
                         'pulse-glow': 'pulseGlow 4s infinite',
                     },
                     keyframes: {
@@ -31,12 +32,16 @@
                             '50%': { transform: 'translateY(-12px)' },
                         },
                         floatSlow: {
-                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(30px, -25px) scale(1.08)' },
+                            '0%, 100%': { transform: 'translate(0px, 0px) rotate(0deg)' },
+                            '50%': { transform: 'translate(18px, -22px) rotate(4deg)' },
                         },
                         floatReverse: {
-                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(-30px, 25px) scale(1.05)' },
+                            '0%, 100%': { transform: 'translate(0px, 0px) rotate(0deg)' },
+                            '50%': { transform: 'translate(-18px, 20px) rotate(-4deg)' },
+                        },
+                        wiggleSlow: {
+                            '0%, 100%': { transform: 'rotate(-4deg) translateY(0px)' },
+                            '50%': { transform: 'rotate(4deg) translateY(-10px)' },
                         },
                         pulseGlow: {
                             '0%, 100%': { opacity: '0.65' },
@@ -52,18 +57,18 @@
         .screen-aurora-bg {
             background-color: #f8fafc;
             background-image: 
-                radial-gradient(at 0% 0%, rgba(255, 228, 238, 0.85) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(224, 242, 254, 0.85) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(243, 232, 255, 0.85) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(254, 243, 199, 0.75) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(255, 228, 238, 0.9) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(224, 242, 254, 0.9) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(243, 232, 255, 0.9) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(254, 243, 199, 0.85) 0px, transparent 50%);
         }
 
         /* 科技感細網格背景紋理 */
         .bg-grid-pattern {
-            background-size: 36px 36px;
+            background-size: 32px 32px;
             background-image: 
-                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+                linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
         }
 
         /* 繽紛漸層文字 */
@@ -75,16 +80,16 @@
 
         /* 背景流動光暈 */
         .glow-blob-1 {
-            background: radial-gradient(circle, rgba(255, 51, 102, 0.32) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(255, 51, 102, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
         }
         .glow-blob-2 {
-            background: radial-gradient(circle, rgba(0, 210, 255, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.38) 0%, rgba(255, 255, 255, 0) 70%);
         }
         .glow-blob-3 {
-            background: radial-gradient(circle, rgba(152, 0, 255, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(152, 0, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
         }
         .glow-blob-4 {
-            background: radial-gradient(circle, rgba(255, 170, 0, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(255, 170, 0, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
         }
 
         /* 亮麗炫彩邊框 */
@@ -96,7 +101,7 @@
 </head>
 <body class="screen-aurora-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between overflow-x-hidden relative selection:bg-pink-500 selection:text-white">
 
-    <!-- 全螢幕背景裝飾層 (網格 + 動態光球 + 漂浮小圖示) -->
+    <!-- 全螢幕背景裝飾層 (網格 + 動態光球) -->
     <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
     
     <!-- 動態彩色光暈球 -->
@@ -105,32 +110,99 @@
     <div class="fixed top-[20%] right-[-5vw] w-[40vw] h-[40vw] glow-blob-3 blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
     <div class="fixed bottom-[15%] left-[-5vw] w-[40vw] h-[40vw] glow-blob-4 blur-3xl pointer-events-none animate-pulse-glow z-0" style="animation-delay: 2s;"></div>
 
-    <!-- 背景漂浮裝飾小圖示 (營造活潑校園與運動氛圍) -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-20 text-slate-500">
-        <i class="fa-solid fa-basketball text-5xl text-orange-400 absolute top-[12%] left-[10%] animate-float"></i>
-        <i class="fa-solid fa-graduation-cap text-5xl text-indigo-400 absolute top-[18%] right-[12%] animate-float-slow"></i>
-        <i class="fa-solid fa-earth-asia text-6xl text-teal-400 absolute bottom-[18%] left-[12%] animate-float-reverse"></i>
-        <i class="fa-solid fa-wand-magic-sparkles text-4xl text-pink-400 absolute bottom-[14%] right-[14%] animate-float" style="animation-delay: 1.5s;"></i>
+    <!-- ★ 散落四周的豐富動態標籤與圖示 (讓周圍畫面熱鬧充實) ★ -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 select-none">
+        
+        <!-- 左上區域：寫程式與網頁開發 -->
+        <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/85 text-emerald-400 font-mono text-xs font-bold shadow-lg border border-white/20 absolute top-[6%] left-[4%] -rotate-6 animate-float-slow">
+            <i class="fa-solid fa-code"></i>
+            <span>&lt;HTML / CSS / JS&gt;</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-indigo-600 text-xs font-extrabold shadow-md border border-indigo-200 absolute top-[19%] left-[8%] rotate-3 animate-float">
+            <i class="fa-solid fa-laptop-code text-indigo-500"></i>
+            <span>Web Creator 網頁設計</span>
+        </div>
+
+        <i class="fa-solid fa-terminal text-4xl text-slate-400/30 absolute top-[13%] left-[21%] rotate-12 animate-wiggle-slow"></i>
+
+        <!-- 左中區域：多國語言能力 -->
+        <div class="hidden lg:flex flex-col gap-1 px-4 py-2.5 rounded-2xl bg-white/85 backdrop-blur-md text-slate-800 shadow-lg border border-pink-200 absolute top-[36%] left-[3%] -rotate-3 animate-float-reverse">
+            <span class="text-[10px] font-bold uppercase text-pink-500 tracking-wider">Multilingual 多語言</span>
+            <span class="text-xs font-extrabold">🇹🇭 ไทย • 🇹🇼 中文 • 🇺🇸 EN</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100/90 text-amber-800 text-xs font-bold shadow-sm border border-amber-300/70 absolute top-[54%] left-[6%] rotate-6 animate-float">
+            <i class="fa-solid fa-basketball text-orange-500"></i>
+            <span>Basketball</span>
+        </div>
+
+        <!-- 左下區域：泰國與國際交友 -->
+        <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white text-xs font-extrabold shadow-lg absolute bottom-[22%] left-[4%] -rotate-6 animate-float-slow">
+            <span>🇹🇭 Sawasdee! From Thailand</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 text-teal-700 text-xs font-bold shadow-md border border-teal-200 absolute bottom-[8%] left-[12%] rotate-3 animate-float-reverse">
+            <i class="fa-solid fa-earth-asia text-teal-500"></i>
+            <span>International Friends</span>
+        </div>
+
+        <!-- 右上區域：黎明技術學院與大一 -->
+        <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md text-sky-700 text-xs font-extrabold shadow-lg border border-sky-200 absolute top-[7%] right-[5%] rotate-6 animate-float">
+            <i class="fa-solid fa-graduation-cap text-sky-500"></i>
+            <span>Lee-Ming Uni 黎明技術學院</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-600/90 text-white text-xs font-bold shadow-md absolute top-[21%] right-[9%] -rotate-3 animate-float-slow">
+            <i class="fa-solid fa-sparkles text-amber-300"></i>
+            <span>1st Year Freshman 大一新生</span>
+        </div>
+
+        <i class="fa-solid fa-globe text-5xl text-sky-400/25 absolute top-[14%] right-[22%] -rotate-12 animate-wiggle-slow"></i>
+
+        <!-- 右中區域：學習與創造網站 -->
+        <div class="hidden lg:flex flex-col gap-1 px-4 py-2.5 rounded-2xl bg-slate-900/85 text-white shadow-lg border border-purple-400/30 absolute top-[38%] right-[3%] rotate-3 animate-float-reverse">
+            <span class="text-[10px] font-bold uppercase text-cyan-400 tracking-wider">Passion & Goal 興趣目標</span>
+            <span class="text-xs font-extrabold">💻 Building Computer Websites</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100/90 text-emerald-800 text-xs font-bold shadow-sm border border-emerald-300/70 absolute top-[56%] right-[6%] -rotate-6 animate-float">
+            <i class="fa-solid fa-language text-emerald-600"></i>
+            <span>Polyglot 語言學習者</span>
+        </div>
+
+        <!-- 右下區域：四年旅程與程式符號 -->
+        <div class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md text-amber-700 text-xs font-extrabold shadow-lg border border-amber-200 absolute bottom-[21%] right-[5%] rotate-6 animate-float-slow">
+            <i class="fa-solid fa-hourglass-half text-amber-500"></i>
+            <span>4 More Years Journey</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-100/90 text-pink-700 font-mono text-xs font-bold shadow-md border border-pink-200 absolute bottom-[8%] right-[12%] -rotate-3 animate-float-reverse">
+            <span>{ coding: true }</span>
+        </div>
+
+        <!-- 手機版也能看到的邊緣小裝飾 (不遮擋中間內容) -->
+        <i class="fa-solid fa-code text-2xl text-indigo-400/35 absolute top-[3%] left-[6%] sm:hidden animate-float"></i>
+        <i class="fa-solid fa-language text-2xl text-pink-400/35 absolute top-[3%] right-[6%] sm:hidden animate-float-slow"></i>
+        <i class="fa-solid fa-basketball text-2xl text-orange-400/35 absolute bottom-[3%] left-[6%] sm:hidden animate-float-reverse"></i>
+        <i class="fa-solid fa-laptop-code text-2xl text-teal-400/35 absolute bottom-[3%] right-[6%] sm:hidden animate-float"></i>
     </div>
 
     <!-- 主體內容區塊 (垂直置中) -->
     <main class="flex-grow flex items-center justify-center px-4 py-12 relative z-10">
         <div class="max-w-xl w-full">
 
-            <!-- 主卡片 (半透明毛玻璃效果，讓背景色彩微微透出來) -->
-            <div class="bg-white/75 backdrop-blur-2xl rounded-3xl p-8 md:p-10 border border-white/90 shadow-2xl shadow-indigo-500/15 text-center relative overflow-hidden transition-all">
+            <!-- 主卡片 -->
+            <div class="bg-white/80 backdrop-blur-2xl rounded-3xl p-8 md:p-10 border border-white/95 shadow-2xl shadow-indigo-500/15 text-center relative overflow-hidden transition-all">
                 
                 <!-- 頂部繽紛彩條 -->
                 <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 via-sky-400 to-purple-600"></div>
 
-                <!-- 1. 個人照片預留區塊 (Avatar / Photo Placeholder) -->
+                <!-- 1. 個人照片預留區塊 -->
                 <div class="relative w-36 h-36 md:w-44 md:h-44 mx-auto mb-6 group animate-float">
-                    <!-- 外圍旋轉/脈衝光暈 -->
                     <div class="absolute -inset-1 rounded-full rainbow-border blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
                     
-                    <!-- 照片圓框邊框 -->
                     <div class="relative w-full h-full rounded-full rainbow-border shadow-xl overflow-hidden p-1 bg-white">
-                        <!-- ★ 在此處可替換您的個人照片 (將 src 改為您的圖片網址) ★ -->
                         <img 
                             src="images/myphoto.jpg" 
                             alt="鑽石龍個人照片" 
@@ -141,7 +213,7 @@
 
                     <!-- 小亮點徽章 -->
                     <span class="absolute bottom-1 right-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white p-2.5 rounded-full shadow-lg border-2 border-white text-xs flex items-center justify-center">
-                        <i class="fa-solid fa-basketball"></i>
+                        <i class="fa-solid fa-code"></i>
                     </span>
                 </div>
 
@@ -157,10 +229,10 @@
                     <span>黎明技術學院 (Lee-Ming Uni) • 數位多媒體系</span>
                 </div>
 
-                <!-- 3. 個人詳細資訊卡片網格 -->
+                <!-- 3. 個人詳細資訊卡片網格 (共 6 張亮彩小卡) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-left">
                     <!-- 國籍：泰國 -->
-                    <div class="bg-white/80 border border-rose-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                    <div class="bg-white/85 border border-rose-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-rose-500 to-orange-400 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
                             🇹🇭
                         </div>
@@ -171,7 +243,7 @@
                     </div>
 
                     <!-- 年級：大一新生 -->
-                    <div class="bg-white/80 border border-sky-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                    <div class="bg-white/85 border border-sky-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
                             <i class="fa-solid fa-user-graduate"></i>
                         </div>
@@ -182,7 +254,7 @@
                     </div>
 
                     <!-- 學制：還有四年 -->
-                    <div class="bg-white/80 border border-amber-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                    <div class="bg-white/85 border border-amber-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
                             <i class="fa-solid fa-hourglass-half"></i>
                         </div>
@@ -193,37 +265,62 @@
                     </div>
 
                     <!-- 交友圈：國際朋友 -->
-                    <div class="bg-white/80 border border-emerald-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                    <div class="bg-white/85 border border-emerald-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
                             <i class="fa-solid fa-earth-americas"></i>
                         </div>
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Campus Life 校園生活</p>
-                            <p class="text-sm font-extrabold text-slate-800">擁有許多國際朋友 (International Friends)</p>
+                            <p class="text-sm font-extrabold text-slate-800">擁有許多國際朋友</p>
+                        </div>
+                    </div>
+
+                    <!-- 技能：寫程式與網頁開發 -->
+                    <div class="bg-white/85 border border-indigo-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Coding & Web 程式與網頁</p>
+                            <p class="text-sm font-extrabold text-slate-800">會寫程式 & 熱愛架設網站</p>
+                        </div>
+                    </div>
+
+                    <!-- 技能：多語言能力 -->
+                    <div class="bg-white/85 border border-pink-200/80 rounded-2xl p-3.5 flex items-center gap-3 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Languages 語言能力</p>
+                            <p class="text-sm font-extrabold text-slate-800">能說多國語言 (Multilingual)</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- 4. 自我介紹與興趣標籤 -->
-                <div class="bg-white/70 border border-slate-200/70 rounded-2xl p-4 mb-8 shadow-inner">
+                <div class="bg-white/75 border border-slate-200/70 rounded-2xl p-4 mb-8 shadow-inner">
                     <p class="text-slate-700 font-bold text-base md:text-lg mb-1">
-                        「 喜歡打籃球 🏀 」
+                        「 寫程式 💻 • 學語言 🌏 • 打籃球 🏀 」
                     </p>
                     <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                        Sawasdee! 我是來自泰國的黎明技術學院大一新生，很開心在這裡認識了許多來自世界各地的國際朋友，接下來的四年也會繼續努力學習與享受大學生活！
+                        Sawasdee! 我是來自泰國的黎明技術學院大一新生。我具備寫程式與多國語言溝通的能力，對學習與親手打造電腦網站充滿熱情！在這裡認識了許多國際朋友，接下來的四年也會繼續創造更多精彩作品！
                     </p>
                     <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
-                        <span class="px-3 py-1 rounded-lg bg-pink-100 text-pink-700 border border-pink-200/60">
-                            <i class="fa-solid fa-book-open mr-1"></i>讀書
+                        <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-700 border border-indigo-200/60">
+                            <i class="fa-solid fa-code mr-1"></i>寫程式 Coding
                         </span>
-                        <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-700 border border-sky-200/60">
-                            <i class="fa-solid fa-person-running mr-1"></i>運動
+                        <span class="px-3 py-1 rounded-lg bg-cyan-100 text-cyan-700 border border-cyan-200/60">
+                            <i class="fa-solid fa-globe mr-1"></i>網站開發 Web Design
+                        </span>
+                        <span class="px-3 py-1 rounded-lg bg-pink-100 text-pink-700 border border-pink-200/60">
+                            <i class="fa-solid fa-language mr-1"></i>多國語言
                         </span>
                         <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200/60">
                             <i class="fa-solid fa-basketball mr-1"></i>籃球專長
                         </span>
-                        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-200/60">
-                            <i class="fa-solid fa-comments mr-1"></i>文化交流
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-700 border border-amber-200/60">
+                            <i class="fa-solid fa-book-open mr-1"></i>學習新知
                         </span>
                     </div>
                 </div>
@@ -337,4 +434,4 @@
         }
     </script>
 </body>
-</html>kornnaja1204@gmail.com
+</html>
